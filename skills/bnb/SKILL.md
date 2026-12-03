@@ -121,4 +121,4 @@ Prints `bnb <version>`, or `{"version": "..."}` in JSON mode, so you can check w
 - **"Does this listing take pets / fit six / have parking?"**
   Run `bnb show <id-or-url> --json` and answer from `person_capacity`, `pet_policy`, `amenity_groups`, and `rules`. Do not infer a pet policy from a missing field.
 - **"Keep paging for more results."**
-  Pass the previous run's next cursor with `--cursor` and the same filters, or raise `--pages` up to 3. Cursors expire, so reuse one promptly and start over if it fails.
+  Pass the previous run's next cursor with `--cursor` and the same filters, or raise `--pages` up to 3. If Airbnb rejects the cursor, restart the search with the same filters instead of editing it by hand.
