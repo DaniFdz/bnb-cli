@@ -13,7 +13,7 @@ description: >
 
 ## Installing and running
 
-Verify that `bnb` is installed and available (`bnb --version`). If it is not, install it from `github.com/DaniFdz/bnb-cli`, for example with `go install github.com/DaniFdz/bnb-cli/cmd/bnb@latest`, or build a checkout with `go build -o bnb ./cmd/bnb`.
+Verify that `bnb` is installed and available (`bnb --version`). If it is not, install it from `github.com/DaniFdz/bnb-cli`.
 
 `bnb skill` prints this file from the binary, so it works offline and in any directory.
 
@@ -97,8 +97,8 @@ Prints `bnb <version>`, or `{"version": "..."}` in JSON mode, so you can check w
 
 ## How to read the output (mandatory rules)
 
-1. **Prices are per listing, and price filters are nightly.**
-   `--min-price` and `--max-price` filter on the nightly rate. Each result also carries a stay total, a per-night figure, and the number of nights Airbnb quoted. Airbnb picks that quote window itself, so it can differ from the requested `--checkin`/`--checkout`: report the quoted nights (or the listing's dates) next to the total instead of assuming it matches the request. Never compare a stay total against a nightly filter.
+1. **Price filters are nightly, and check quoted nights.**
+   `--min-price` and `--max-price` filter on the nightly rate. Each result carries a stay total, a per-night figure, and the number of nights quoted. When dates are omitted or invalid/past, Airbnb falls back to its own per-listing date window, so always report `nights` alongside `price_total`. Never compare a stay total against a nightly filter.
 
 2. **`bnb show` has no live prices.**
    Listing detail returns amenities, house rules, host, capacity, and rating breakdowns, not current availability or prices. When the user needs prices, run `bnb search` with dates and match the listing by id or URL. Treat the detail `price_note` as context, not a quote.
