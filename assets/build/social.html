@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- GitHub social preview, 1280x640. Rendered by render.mjs; __ART__ and /*__FONTS__*/ are injected. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bnb — social preview</title>
+<style>
+/*__FONTS__*/
+:root {
+  --paper: #f7e3c4;
+  --ink: #2a171e;
+  --body: #573a41;
+  --muted: #8f6d68;
+  --coral: #d6492d;
+  --coral-soft: #e4704f;
+  --teal: #3f8d8a;
+  --term-bg: #241519;
+  --term-fg: #f7ebde;
+  --term-dim: #b6938a;
+  --term-url: #a8817a;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 640px; overflow: hidden; }
+body { background: var(--paper); font-family: var(--sans); color: var(--ink); }
+
+.stage { position: relative; width: 1280px; height: 640px; overflow: hidden; }
+.art {
+  position: absolute; inset: 0;
+  background-image: url("__ART__");
+  background-size: cover; background-position: 58% 38%;
+}
+/* Keeps the type column on plain paper; the map still owns the right side. */
+.wash {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(94deg,
+      rgba(247,227,196,.97) 0%,
+      rgba(247,227,196,.95) 34%,
+      rgba(247,227,196,.72) 48%,
+      rgba(247,227,196,.22) 62%,
+      rgba(247,227,196,0) 76%),
+    linear-gradient(180deg, rgba(247,227,196,.55) 0%, rgba(247,227,196,0) 26%),
+    linear-gradient(0deg, rgba(247,227,196,.35) 0%, rgba(247,227,196,0) 30%);
+}
+
+.head { position: absolute; left: 58px; top: 46px; width: 660px; }
+.eyebrow {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .19em; text-transform: uppercase;
+  color: var(--muted); display: flex; align-items: center; gap: 9px;
+}
+.eyebrow .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 8px rgba(214,73,45,.55); }
+.wordmark {
+  margin-top: 8px; font-size: 108px; font-weight: 800; letter-spacing: -.06em; line-height: .9;
+  display: flex; align-items: baseline; gap: 14px;
+}
+.wordmark .sub {
+  font-family: var(--mono); font-size: 13px; font-weight: 400; letter-spacing: .01em;
+  color: var(--muted); transform: translateY(-7px);
+}
+.tagline {
+  margin-top: 14px; max-width: 620px;
+  font-size: 19.5px; line-height: 1.45; color: var(--body); letter-spacing: -.004em; text-wrap: pretty;
+}
+.flags {
+  margin-top: 18px; display: flex; align-items: center; gap: 11px;
+  font-family: var(--mono); font-size: 11.5px; color: #6f4f4b; letter-spacing: .01em;
+}
+.flags .sep { color: rgba(111,79,75,.42); }
+.flags b { font-weight: 500; color: var(--ink); }
+.tagline b { color: var(--ink); font-weight: 600; }
+
+/* Real `bnb search` output, 185 columns. The window is wide enough for it. */
+.term {
+  position: absolute; left: 48px; right: 48px; bottom: 42px;
+  background: var(--term-bg);
+  border: 1px solid rgba(42,23,30,.5);
+  border-radius: 14px;
+  box-shadow: 0 26px 54px -22px rgba(58,29,26,.55), 0 2px 0 rgba(255,255,255,.14) inset;
+  overflow: hidden;
+}
+.bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 18px 10px;
+  background: rgba(255,255,255,.04);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.bar .dot { width: 9px; height: 9px; border-radius: 50%; }
+.bar .r { background: #e4704f; }
+.bar .y { background: #d9a15f; }
+.bar .g { background: #4f8f83; }
+.bar .title {
+  margin-left: 8px; font-family: var(--mono); font-size: 11px; color: var(--term-dim); letter-spacing: .01em;
+}
+.bar .repo {
+  margin-left: auto; font-family: var(--mono); font-size: 11px; color: rgba(236,220,205,.55);
+}
+.body { padding: 15px 20px 19px; }
+.cmd {
+  font-family: var(--mono); font-size: 12px; color: var(--term-dim);
+  display: flex; gap: 9px; padding-bottom: 11px;
+}
+.cmd .p { color: var(--coral-soft); font-weight: 700; }
+.cmd .a { color: #f0e2d5; }
+.cmd .f { color: #c8a08f; }
+pre {
+  font-family: var(--mono); font-size: 10.2px; line-height: 1.62; color: var(--term-fg);
+  white-space: pre; letter-spacing: 0;
+}
+pre .h { color: #c69c93; }
+pre .u { color: var(--term-url); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="art"></div>
+  <div class="wash"></div>
+
+  <div class="head">
+    <div class="eyebrow"><span class="dot"></span>Go CLI · plain HTTP · no API keys</div>
+    <div class="wordmark"><span>bnb</span><span class="sub">bnb-cli</span></div>
+    <div class="tagline">Search Airbnb stays and read listing details from the terminal — <b>nightly prices</b>, ratings, amenities and house rules, with no browser in the loop.</div>
+    <div class="flags"><span><b>search</b> by name or bounds</span><span class="sep">·</span><span><b>show</b> amenities &amp; rules</span><span class="sep">·</span><span><b>--json</b> for agents</span></div>
+  </div>
+
+  <div class="term">
+    <div class="bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="title">bnb — search</span>
+      <span class="repo">github.com/DaniFdz/bnb-cli</span>
+    </div>
+    <div class="body">
+      <div class="cmd"><span class="p">$</span> <span class="a">bnb search</span> <span class="f">"Lisbon, Portugal" --checkin 2026-06-01 --checkout 2026-06-05 --max-price 120 --limit 3</span></div>
+<pre><span class="h">Over 1,000 homes in Lisbon</span>
+
+<span class="h">ID                   NAME                                        TOTAL                        NIGHTLY  RATING      BADGES                URL</span>
+1773548079041579479  Historic Design Apartment Castle            €201 total                   €96.00   4.92 (12)   GUEST_FAVORITE        <span class="u">https://www.airbnb.com/rooms/1773548079041579479</span>
+23880205             Restored Cottage on Patio in Historic Cen…  €208 total, originally €245  €96.00   4.96 (330)  TOP_X_GUEST_FAVORITE  <span class="u">https://www.airbnb.com/rooms/23880205</span>
+1678363511054906169  Duplex Under the Lisbon Sky                 €136 total, originally €198  €60.00   4.91 (44)   GUEST_FAVORITE        <span class="u">https://www.airbnb.com/rooms/1678363511054906169</span></pre>
+    </div>
+  </div>
+</div>
+</body>
+</html>

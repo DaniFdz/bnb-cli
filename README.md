@@ -1,3 +1,5 @@
+![bnb — search Airbnb stays and read listing details from the terminal: nightly prices, ratings, amenities and house rules over plain HTTP](assets/hero.png)
+
 # bnb
 
 Read-only Go CLI to search Airbnb stays and inspect listing details over plain HTTP. No browser, no API key, no third-party Go dependencies.
