@@ -22,6 +22,7 @@ type options struct {
 	superhost, guestFavorite                            bool
 	instantBook, flexibleCancel                         bool
 	noCache, asJSON                                     bool
+	updateCheck, updateForce                            bool
 }
 
 type multi []string
@@ -97,6 +98,11 @@ func commandSet(opts *options) map[string]command {
 
 	versionCmd := add("version", "[flags]", "version --json", runVersion)
 	versionCmd.BoolVar(&opts.asJSON, "json", false, "Output JSON (default: text)")
+
+	updateCmd := add("update", "[flags]", "update --check", runUpdate)
+	updateCmd.BoolVar(&opts.updateCheck, "check", false, "Only report whether a newer release exists")
+	updateCmd.BoolVar(&opts.updateForce, "force", false, "Reinstall even when this version is current or was built from source")
+	updateCmd.BoolVar(&opts.asJSON, "json", false, "Output JSON (default: text)")
 
 	return commands
 }

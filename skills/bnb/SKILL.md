@@ -13,7 +13,7 @@ description: >
 
 ## Installing and running
 
-Verify that `bnb` is installed and available (`bnb --version`). If it is not, install it from `github.com/DaniFdz/bnb-cli`.
+Verify that `bnb` is installed and available (`bnb --version`). If it is not, install it from `github.com/DaniFdz/bnb-cli`. A release build updates itself with `bnb update`, and `bnb update --check` reports whether a newer release exists without touching the binary.
 
 `bnb skill` prints this file from the binary, so it works offline and in any directory.
 
@@ -94,6 +94,15 @@ bnb version --json
 ```
 
 Prints `bnb <version>`, or `{"version": "..."}` in JSON mode, so you can check whether the CLI is already installed.
+
+### 6. Update the binary
+
+```sh
+bnb update --check
+bnb update
+```
+
+`--check` prints whether a newer release exists and changes nothing. `update` downloads the latest release archive for this OS and architecture, verifies its SHA-256 against the release `checksums.txt`, and replaces this binary. It refuses to run on a build with no release version (`dev` from `go build` or `go install`) unless `--force` is given, and it never installs anything whose checksum does not match. Both modes accept `--json`.
 
 ## How to read the output (mandatory rules)
 
