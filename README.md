@@ -26,6 +26,18 @@ Or build the checkout:
 go build -o bnb ./cmd/bnb
 ```
 
+## Update
+
+```sh
+bnb update            # install the latest release over this binary
+bnb update --check    # only report: up to date, or which release is newer
+bnb update --force    # reinstall the current release (or replace a local build)
+```
+
+`update` reads the latest GitHub release, downloads `bnb_<version>_<os>_<arch>.tar.gz`, verifies its SHA-256 against that release's `checksums.txt`, and replaces the running binary atomically. A checksum mismatch installs nothing.
+
+It refuses to touch a binary that was not built from a release (`go build` and `go install` leave the version at `dev`) unless you pass `--force`, because that build is yours and overwriting it loses it; `--check` still reports the latest release in that case. The new binary is written next to the old one, so an install under `/usr/local/bin` needs the permissions to match.
+
 ## Commands
 
 ```sh
@@ -36,6 +48,7 @@ bnb show 16449601
 bnb show https://www.airbnb.com/rooms/16449601 --checkin 2026-06-01 --checkout 2026-06-05
 bnb amenities
 bnb skill
+bnb update --check
 bnb --version
 ```
 

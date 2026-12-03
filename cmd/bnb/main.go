@@ -36,6 +36,7 @@ Commands:
   show        Show one listing: amenities, rules, host, capacity, and ratings
   amenities   List built-in amenity names and Airbnb amenity ids
   skill       Print the embedded agent skill as Markdown
+  update      Replace this binary with the latest GitHub release (see: update --check)
   version     Print the version (also --version and -v)
 
 Run bnb <command> --help for flags, defaults, and examples.
@@ -46,6 +47,11 @@ Common flags:
 
 --min-price and --max-price filter nightly rates. Stay totals only come from
 bnb search with --checkin and --checkout, never from bnb show.
+
+bnb update downloads bnb_<version>_<os>_<arch>.tar.gz from the latest release,
+checks its sha256 against that release's checksums.txt, and replaces this binary
+in place. It refuses to run for a build with no version (go build, go install)
+unless --force is given.
 `)
 }
 
