@@ -12,6 +12,7 @@ Contributor guide for agents working in DaniFdz/bnb-cli.
 | `skills/bnb` | Embedded skill text that `bnb skill` prints |
 | `e2e` | Opt-in live smoke test against Airbnb |
 | `scripts/install.sh` | Release installer |
+| `assets/` | Committed repo artwork: README banner, GitHub social preview, square icon (`assets/build/README.md` explains regeneration) |
 | `.github/workflows` | CI and release |
 
 ## Hard constraints
